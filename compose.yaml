@@ -7,3 +7,19 @@ services:
       # O código fica no computador e aparece dentro do container em /app.
       # ":z" libera o acesso no Fedora (SELinux); no Windows não tem efeito.
       - .:/app:z
+
+  # Tela opcional. Só sobe com:  docker compose --profile web up -d
+  web:
+    image: node:24-alpine
+    profiles: ["web"]
+    working_dir: /web
+    command: sh -c "npm install --no-fund --no-audit && npm run dev"
+    environment:
+      API_URL: http://api:8000   # dentro do Docker, a API se chama "api"
+      VITE_POLLING: "true"
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./web:/web:z
+    depends_on:
+      - api
