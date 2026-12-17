@@ -1,0 +1,9 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      # O código fica no computador e aparece dentro do container em /app.
+      # ":z" libera o acesso no Fedora (SELinux); no Windows não tem efeito.
+      - .:/app:z
