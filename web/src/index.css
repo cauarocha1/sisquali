@@ -13,7 +13,8 @@ button:disabled { opacity: .6; }
 .aceito { border-color: #22c55e; } .aceito .veredito { color: #4ade80; }
 .rejeitado { border-color: #ef4444; } .rejeitado .veredito { color: #f87171; }
 .amostra_insuficiente { border-color: #eab308; } .amostra_insuficiente .veredito { color: #facc15; font-size: 1.8rem; }
-dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 16px 0 0; font-variant-numeric: tabular-nums; }
+dl { display: grid; gap: 8px; margin: 16px 0 0; font-variant-numeric: tabular-nums; }
 dt { color: #9aa3ad; } dd { margin: 0; font-family: ui-monospace, monospace; }
 .avisos { color: #fde68a; margin: 16px 0 0; padding-left: 18px; }
-footer { color: #6b7280; font-size: .8rem; text-align: center; }
+.linha { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0 12px; }
+.significado { grid-column: 2; font: .8rem system-ui, sans-serif; color: #7c8591; }

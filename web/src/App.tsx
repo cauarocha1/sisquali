@@ -82,17 +82,24 @@ export default function App() {
         <section className={`resultado ${resultado.situacao}`}>
           <div className="veredito">{ROTULO[resultado.situacao]}</div>
           <dl>
-            <dt>n</dt><dd>{resultado.amostras}</dd>
-            <dt>média</dt><dd>{fmt(resultado.media)}</dd>
-            <dt>s</dt><dd>{fmt(resultado.desvio_padrao)}</dd>
-            <dt>k</dt><dd>{fmt(resultado.k, 2)}</dd>
-            <dt>média − k·s</dt><dd>{fmt(resultado.media_menos_ks)}</dd>
-            <dt>mínimo</dt><dd>{fmt(resultado.valor_minimo, 2)}</dd>
+            {[
+              ['n', String(resultado.amostras), 'número de ensaios do lote'],
+              ['média', fmt(resultado.media), 'média dos valores'],
+              ['s', fmt(resultado.desvio_padrao), 'desvio padrão: o quanto os valores se espalham'],
+              ['k', fmt(resultado.k, 2), 'fator de segurança da norma (Tabela 1): menos ensaios, maior k'],
+              ['média − k·s', fmt(resultado.media_menos_ks), 'média descontada a irregularidade; é o que se compara'],
+              ['mínimo', fmt(resultado.valor_minimo, 2), 'valor mínimo exigido pela especificação'],
+            ].map(([simbolo, valor, significado]) => (
+              <div className="linha" key={simbolo}>
+                <dt>{simbolo}</dt>
+                <dd>{valor}</dd>
+                <dd className="significado">{significado}</dd>
+              </div>
+            ))}
           </dl>
           {avisos.length > 0 && <ul className="avisos">{avisos.map((a) => <li key={a}>{a}</li>)}</ul>}
         </section>
       )}
-      <footer>Projeto de estudo · dados fictícios</footer>
     </main>
   )
 }
