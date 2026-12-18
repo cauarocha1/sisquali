@@ -43,6 +43,15 @@ test('aceita o lote homogêneo com cinco ensaios acima do mínimo', function () 
         ->and($resultado->limiteEstatistico)->toEqualWithDelta(100.4788, 0.0001);
 });
 
+test('aceita o lote quando média − k·s é exatamente igual ao mínimo', function () {
+    // Valores iguais: s = 0, então média − k·s = 100, igual ao mínimo.
+    // A norma diz "maior ou igual": este teste falha se alguém trocar >= por >.
+    $resultado = AvaliacaoLote::avaliar([100.0, 100.0, 100.0, 100.0, 100.0], MINIMO);
+
+    expect($resultado->limiteEstatistico)->toBe(MINIMO)
+        ->and($resultado->situacao)->toBe(Situacao::Aceito);
+});
+
 test('com 11 ensaios, que a norma não tabela, usa o k de n = 10 e avisa', function () {
     $onzeEnsaios = array_slice(CASO_A, 0, 11);
 
